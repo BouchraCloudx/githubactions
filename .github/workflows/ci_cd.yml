@@ -1,15 +1,15 @@
 name: CI/CD Pipeline
 
 on:
- # push:
-  #  branches: [ main ]
-  #pull_request:
-   # branches: [ main ]
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
@@ -32,7 +32,7 @@ jobs:
           flake8 app.py --max-line-length=88
   build:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
